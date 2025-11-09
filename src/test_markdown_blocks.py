@@ -1,6 +1,6 @@
 import unittest
 from markdown_blocks import markdown_to_blocks, block_to_block_type, BlockType, markdown_to_html_node
-
+from generate_page import extract_title
 
 class TestMarkdownToHTML(unittest.TestCase):
     def test_markdown_to_blocks(self):
@@ -158,6 +158,28 @@ the **same** even with inline stuff
             "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
         )
 
+    def test_extract_title(self):
+        md = "# Hello"
+        h1 = extract_title(md)
+        self.assertEqual(
+            h1,
+            "Hello"
+        )
+
+    def test_extract_title2(self):
+        md = """
+# Tolkien Fan Club
+
+![JRR Tolkien sitting](/images/tolkien.png)
+
+Here's the deal, **I like Tolkien**.
+"""
+
+        h1 = extract_title(md)
+        self.assertEqual(
+            h1,
+            "Tolkien Fan Club"
+        )
    
 if __name__ == "__main__":
     unittest.main()
